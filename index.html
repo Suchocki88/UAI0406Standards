@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4.6 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 4, Lesson 4.6: Why AI Can't Be "Neutral"</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 4.6</strong> is a conceptual synthesis Lesson Day where students consolidate understanding that AI systems inherently reflect the values and perspectives of their training data and creators. Students examine four types of developer decisions that embed values in AI, explore how "defaults" privilege certain perspectives, and develop strategies for working as informed AI consumers. This philosophical lesson emphasizes that claiming neutrality obscures bias rather than eliminating it, while maintaining that awareness empowers better AI use.</p>
+            </div>
+            
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses social studies inquiry, critical thinking, and technology literacy standards through philosophical analysis of why AI systems cannot be neutral and how informed consumers can work with this reality.
+                    </div>
+                    
+                    <h3>Social Studies - Government/Citizenship</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§113.44(c)(21)(A)</div>
+                        <div class="standard-description">Analyze how individuals, groups, and institutions are affected by perceptions, beliefs, and biases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how developer decisions about training data embed beliefs and perspectives into AI systems that then affect all users. They examine how claiming "neutrality" obscures whose perspectives are privileged.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§113.44(c)(22)(B)</div>
+                        <div class="standard-description">Apply critical-thinking skills to evaluate information and analyze sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students apply critical thinking to evaluate claims that AI is "objective" or "neutral," analyzing how training data sources and developer decisions shape all AI outputs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§113.44(c)(23)(A)</div>
+                        <div class="standard-description">Use a decision-making process to identify a situation that requires a decision, gather information, identify options, predict consequences, and take action.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop decision-making frameworks for AI use: evaluating outputs critically, adjusting prompts when defaults are too narrow, and iterating to get better results.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§126.33(c)(5)(A)</div>
+                        <div class="standard-description">Analyze and evaluate the impact of technology on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI's embedded values and defaults impact society, understanding that different foundation models reflect different developer choices and priorities.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§110.38(b)(12)(A)</div>
+                        <div class="standard-description">Synthesize information from multiple sources to create new understanding.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students synthesize learning from Lessons 4.1-4.5 to develop a unified understanding of why AI cannot be neutral—connecting human bias, training data, experiential discovery, and theoretical framework.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Common Core State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses reading, speaking/listening, and History-Social Science standards through synthesis of prior learning and philosophical analysis of AI neutrality claims.
+                    </div>
+                    
+                    <h3>Reading Standards for Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices about training data reflect particular viewpoints and purposes, and how claims of "neutrality" function rhetorically to obscure embedded perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate the claim that "AI is objective because it's just a computer," assessing whether this reasoning is valid given evidence about how AI systems are developed.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students engage in philosophical discussion about objectivity, neutrality, and what these concepts mean when applied to AI systems.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.4</div>
+                        <div class="standard-description">Analyze how interest groups attempt to influence public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding that AI reflects creator values is relevant to analyzing how technology companies' choices about AI development influence public discourse and policy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses Language Arts, Social Studies, and Critical Thinking standards through philosophical analysis of AI neutrality and development of informed consumer strategies.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">LAFS.910.RI.2.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of AI "objectivity" function rhetorically and how developer decisions embed particular viewpoints into AI systems.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">LAFS.910.SL.1.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students engage in philosophical discussion about whether true objectivity is possible and what "neutral" would even mean for AI systems.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.C.2.10</div>
+                        <div class="standard-description">Monitor current public issues in Florida, the United States, and the world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> AI bias and claims of algorithmic neutrality are current public issues; students develop frameworks for engaging with these debates as informed citizens.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.P.9.6</div>
+                        <div class="standard-description">Describe the role that culture plays in determining an individual's perception of the world (Psychology).</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students examine how AI training data reflects cultural perspectives and how AI "defaults" privilege certain worldviews over others.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Next Generation Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses ELA, Computer Science, and Social Studies standards through philosophical synthesis of why AI neutrality is impossible and how to work with this reality.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-10R6</div>
+                        <div class="standard-description">Analyze how authors structure texts and employ rhetorical devices to convey meaning and influence readers.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of AI "neutrality" function rhetorically and how AI outputs are structured by training data choices that embed particular perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-10R8</div>
+                        <div class="standard-description">Delineate and evaluate an argument and specific claims in a text, assessing the validity of key statements by examining whether the supporting evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate the argument that AI is "objective because computers don't have opinions," assessing whether this reasoning holds given evidence about AI development processes.</div>
+                    </div>
+                    
+                    <h3>Computer Science & Digital Fluency</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.IC.1</div>
+                        <div class="standard-description">Evaluate the impact of computing technologies on equity, access, and influence in a global society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate how AI's embedded values and defaults affect equity—examining whose perspectives are privileged when AI claims neutrality while reflecting particular worldviews.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.IC.3</div>
+                        <div class="standard-description">Debate issues of ethics, based on the needs of diverse populations, related to the use of computational artifacts and data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students engage in ethical discussion about AI neutrality claims, considering how different populations are affected when AI defaults privilege majority perspectives.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">A.5</div>
+                        <div class="standard-description">Detect possible limitations in the evidence, including sources/types of sources, and potential bias.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students learn to detect limitations in AI outputs by understanding how training data sources and developer filtering decisions create inherent bias in all AI systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses Reading, Speaking and Listening, and Civics standards through synthesis of AI bias concepts and philosophical discussion of neutrality.
+                    </div>
+                    
+                    <h3>Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.2.9-10.H</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing the validity of reasoning and relevance of evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate claims that AI is "objective" or "neutral," assessing the reasoning against evidence about how developer decisions shape AI behavior.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.5.9-10.A</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions on grade-level topics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students engage in philosophical discussion about objectivity, perspective, and what it would mean for any information source to be truly "neutral."</div>
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.3.12.F</div>
+                        <div class="standard-description">Analyze the role of media in elections and policy issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding that AI cannot be neutral is relevant to analyzing how AI-generated content and AI curation affect public discourse and policy debates.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Science standards through philosophical analysis of AI neutrality and synthesis of prior chapter learning.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose and analyze how rhetoric advances it.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices reflect purposes and viewpoints, and how claims of "neutrality" function rhetorically to obscure embedded values.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate the claim that AI must be objective, assessing whether the reasoning ("computers don't have opinions") is valid given evidence about AI development.</div>
+                    </div>
+                    
+                    <h3>Social Science - Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.5.9-12</div>
+                        <div class="standard-description">Develop claims and counterclaims while pointing out the strengths and limitations of both.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop claims about why AI cannot be neutral while acknowledging the counterclaim that facts exist—distinguishing between objective facts and the framing/selection that always involves perspective.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Studies standards through philosophical analysis of neutrality claims and consumer strategy development.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of AI "objectivity" function rhetorically and how developer decisions embed purposes and viewpoints into AI systems.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.14</div>
+                        <div class="standard-description">Analyze the role of media in political systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> AI increasingly functions as a media intermediary; understanding that AI cannot be neutral is essential for analyzing AI's role in political information systems.</div>
+                    </div>
+                    
+                    <h3>Technology</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.9-12.ICT.2.a</div>
+                        <div class="standard-description">Cultivate and manage a digital identity and reputation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding AI's non-neutrality helps students make informed choices about how they use and interact with AI systems that shape digital content and recommendations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Studies standards through synthesis of bias concepts and philosophical analysis of neutrality.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE9-10RI6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices reflect viewpoints and purposes, and how neutrality claims function as rhetoric that obscures embedded perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE9-10RI8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate the argument that AI is objective because computers lack feelings, assessing this reasoning against evidence about how AI systems are actually developed.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG7</div>
+                        <div class="standard-description">Analyze how the media influence political views and public opinion.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> AI functions as an increasingly important information intermediary; understanding that AI embeds values rather than providing neutral information is essential for media literacy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Studies standards through philosophical synthesis and critical analysis of AI neutrality claims.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of AI neutrality function rhetorically and how developer decisions embed particular purposes and perspectives into AI systems.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.4.4</div>
+                        <div class="standard-description">Analyze the influence of media on political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding that AI cannot be neutral is essential for analyzing how AI-mediated content and recommendations influence political discourse and public opinion.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">AH.H.1.2</div>
+                        <div class="standard-description">Use Historical Comprehension to analyze issues and themes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of technological neutrality have functioned throughout history and how contemporary AI neutrality claims continue this pattern.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Studies standards through philosophical synthesis and development of informed consumer strategies.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose and analyze how rhetoric advances it.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices embed viewpoints and how claims of "objectivity" function rhetorically to obscure embedded values.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Public Discourse</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P1.4</div>
+                        <div class="standard-description">Explain challenges and opportunities people face when taking action to address public problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students explore challenges in addressing AI bias (neutrality is impossible) and opportunities (informed consumers can work thoughtfully with non-neutral AI).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P3.1</div>
+                        <div class="standard-description">Identify and analyze public issues and suggest ways to address them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze AI neutrality as a public issue and develop strategies for informed AI use rather than passive acceptance of outputs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English and Government standards through philosophical analysis of AI neutrality and synthesis of prior learning.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">10.5</div>
+                        <div class="standard-description">The student will read, interpret, analyze, and evaluate nonfiction texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze and evaluate claims about AI objectivity, interpreting how developer decisions and training data choices shape AI outputs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">10.1</div>
+                        <div class="standard-description">The student will participate in, collaborate in, and report on small-group learning activities.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students collaborate in philosophical discussions about objectivity, perspective, and what "neutral" would mean for AI systems.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.14</div>
+                        <div class="standard-description">The student will apply social science skills to understand how media influence political views and policy issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding that AI embeds values rather than providing neutral information is essential for analyzing how AI-mediated content influences political views and policy discussions.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State K-12 Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses ELA, Social Studies, and Computer Science standards through synthesis of bias concepts and philosophical analysis of neutrality claims.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose and analyze how rhetoric advances it.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how claims of AI "neutrality" function rhetorically and how developer choices embed particular viewpoints into AI systems.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Uses critical reasoning skills to analyze and evaluate positions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students use critical reasoning to evaluate the position that AI is "objective," analyzing this claim against evidence about AI development processes and training data choices.</div>
+                    </div>
+                    
+                    <h3>Computer Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate how AI's embedded values—and claims of neutrality that obscure them—impact social and cultural practices, particularly for groups whose perspectives are underrepresented.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop conceptual understanding that bias cannot be eliminated but can be worked with thoughtfully—essential foundation for efforts to reduce equity deficits in AI use.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses English Language Arts and Social Studies standards through philosophical synthesis and critical analysis of AI neutrality claims.
+                    </div>
+                    
+                    <h3>English Language Arts - Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices reflect purposes and how claims of neutrality function rhetorically to obscure embedded perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate claims that AI is objective, assessing whether the reasoning holds against evidence about how AI systems learn from human-created training data.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS CCR SS Practice 3</div>
+                        <div class="standard-description">Evaluating sources and using evidence—evaluate source credibility and distinguish between fact and opinion.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students learn to evaluate AI credibility by understanding that while AI may present facts, the selection, framing, and emphasis always reflect developer and training data perspectives.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 addresses reading, speaking and listening, and language standards through philosophical synthesis and critical evaluation of AI neutrality claims.
+                    </div>
+                    
+                    <h3>Reading: Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' choices embed viewpoints and purposes, and how claims of "neutrality" or "objectivity" function rhetorically to obscure these embedded perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate the claim that AI is "objective because it's just math/computers," assessing whether this reasoning is valid given evidence about AI development and training data.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students engage in philosophical discussion about objectivity, neutrality, and what these concepts mean when applied to AI systems and information sources generally.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate claims made about AI objectivity, examining the reasoning and evidence presented and identifying rhetorical strategies used to advance neutrality claims.</div>
+                    </div>
+                    
+                    <h3>Language</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.L.9-10.6</div>
+                        <div class="standard-description">Acquire and use accurately general academic and domain-specific words and phrases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students acquire domain-specific vocabulary: foundation model, defaults, filtering, tuning, objectivity, neutrality, embedded values.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 strongly aligns with ISTE standards for digital citizenship and critical thinking by developing understanding that AI cannot be neutral and strategies for informed AI consumption.
+                    </div>
+                    
+                    <h3>Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.c</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students learn to iteratively work with AI, using critical feedback to improve AI outputs rather than accepting first responses—the core consumer strategy of the lesson.</div>
+                    </div>
+                    
+                    <h3>Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding AI's non-neutrality is foundational to ethical technology use; students learn to critically evaluate rather than uncritically accept AI outputs.</div>
+                    </div>
+                    
+                    <h3>Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop frameworks for evaluating AI credibility by understanding how training data, developer decisions, and defaults shape all AI outputs and embed particular perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.d</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students actively explore the real-world issue of AI neutrality claims, developing the theory that neutrality is impossible and pursuing practical solutions for informed AI use.</div>
+                    </div>
+                    
+                    <h3>Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.c</div>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students break down AI development into component decisions (source selection, filtering, balancing, tuning) to understand how each embeds values into the final system.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 directly addresses CSTA standards for computing impacts, particularly regarding the impossibility of neutral computing and ethical implications for AI consumers.
+                    </div>
+                    
+                    <h3>Impacts of Computing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students evaluate how AI's embedded values and defaults—and false claims of neutrality—impact social and cultural practices, particularly for groups whose perspectives are underrepresented in training data.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop conceptual understanding that bias cannot be eliminated (neutrality is impossible) but can be worked with thoughtfully through iterative refinement and critical evaluation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-27</div>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding that AI reflects particular cultural perspectives helps students use AI tools more thoughtfully when collaborating across cultures—being aware of whose perspectives AI defaults privilege.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop evaluation frameworks: understanding that AI cannot be neutral but can be used thoughtfully by adjusting prompts, seeking diverse perspectives, and never accepting first outputs uncritically.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-26</div>
+                        <div class="standard-description">Evaluate the impact of equity, access, and influence on the distribution of computing resources in a global society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students examine how AI defaults privilege perspectives of those most represented in training data, raising equity questions about whose voices shape AI behavior globally.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.6 strongly aligns with the C3 Framework's emphasis on inquiry, analysis, and civic engagement through philosophical examination of why AI cannot be neutral and what informed citizens should do about it.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> "Can any information source be truly neutral?" reflects enduring philosophical and social science questions about objectivity, perspective, and the relationship between knowledge and power.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students explore disagreement about whether objectivity is possible and examine how experts interpret the relationship between technology, values, and neutrality claims.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts - Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.3.9-12</div>
+                        <div class="standard-description">Analyze the impact of constitutions, laws, treaties, and international agreements on the maintenance of national and international order.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Understanding AI's non-neutrality is relevant to debates about AI governance, regulation, and how to maintain order when AI systems embed particular values at massive scale.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the impact of personal interests and perspectives on the application of civic virtues, democratic principles, and human rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students analyze how AI developers' perspectives become embedded in systems that then influence civic discourse and democratic participation.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts - Sociology/Psychology</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Soc.4.9-12</div>
+                        <div class="standard-description">Illustrate how perspectives of individuals, groups, and societies vary across time and cultural contexts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students examine how AI training data reflects particular cultural perspectives and historical moments, and how AI defaults privilege certain viewpoints over others.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students learn that AI sources (training data) determine AI outputs; evaluating AI requires understanding whose views are represented and how developer decisions shape the "authority" of AI responses.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop understanding that AI credibility cannot be assumed based on claims of "objectivity"—credibility requires understanding the values and perspectives embedded in training data.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information directly and substantively from multiple sources to detect inconsistencies in evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students learn that different AI systems (trained on different data) may give different responses—identifying inconsistencies helps reveal that "neutral" AI doesn't exist.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students construct arguments about why AI cannot be neutral, using evidence from prior lessons (4.1-4.5) about human bias, training data, and experiential discovery.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> AI neutrality is examined through philosophical (what is objectivity?), technical (how AI learns), and social (whose values are embedded) lenses—an interdisciplinary analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.6 Alignment:</strong> Students develop individual action strategies (critical evaluation, iteration, prompt adjustment) for working with non-neutral AI—practical responses to the impossibility of neutral technology.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
